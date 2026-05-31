@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>V·SAG AI · How a sentence becomes geometry</title>
+<meta name="description" content="An interactive walk through what happens inside a language model: a sentence becomes tokens, tokens become vectors, vectors take a place in a multidimensional space, and an answer is built one token at a time." />
+<meta name="theme-color" content="#07090f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/ai.css?v=3" />
+</head>
+<body>
+<div class="stars"></div>
+<div class="glow"></div>
+
+<div class="topbar">
+  <a class="bookbanner" href="https://books.v-sag.com/book.html?id=the-kid-and-the-machine">
+    <span class="bookbanner__tag">New book</span>
+    <span class="bookbanner__title">The Kid and the Machine</span>
+    <span class="bookbanner__note">read the opening →</span>
+  </a>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="/"><b class="serif">V·SAG</b><span>AI</span></a>
+      <input type="checkbox" id="navcb" class="navtoggle-cb" />
+      <nav class="nav__links">
+        <a href="https://www.v-sag.com/">Home</a>
+        <a href="https://www.v-sag.com/biography.html">Biography</a>
+        <a href="https://www.v-sag.com/portfolio.html">Portfolio</a>
+        <a class="pill" href="https://books.v-sag.com/">Books</a>
+        <a class="pill" href="https://music.v-sag.com/">Music</a>
+        <a class="pill" href="https://apps.v-sag.com/">Apps</a>
+        
+        
+        
+      </nav>
+      <label class="navtoggle" for="navcb" aria-label="Menu"><span></span><span></span><span></span></label>
+    </div>
+  </header>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">The machine room</p>
+    <h1 class="serif">How a sentence becomes <em>geometry</em>.</h1>
+    <p class="lead">You type <b style="color:var(--ink)">"hi how are you"</b>. The model never sees your words.
+      It sees <b style="color:var(--ink)">tokens</b>, turns each into a point in a space of hundreds of dimensions,
+      reads the shape they make, and then builds a reply one token at a time. Watch it happen.</p>
+
+    <div class="prompt">
+      <input id="promptInput" type="text" value="hi how are you" maxlength="120"
+        aria-label="Your sentence" autocomplete="off" spellcheck="false" />
+      <button id="runBtn" class="btn btn--gold">Run it →</button>
+    </div>
+    <div class="examples">
+      <span class="lbl">try:</span>
+      <button class="chip-ex">hi how are you</button>
+      <button class="chip-ex">what is the universe made of</button>
+      <button class="chip-ex">write me a short poem about the sea</button>
+      <button class="chip-ex">good morning</button>
+    </div>
+  </section>
+
+  <nav class="stepper" id="stepper" aria-label="Pipeline stages"></nav>
+
+  <section class="stage">
+    <div class="canvas-card">
+      <div class="canvas-badge" id="canvasBadge">vector space</div>
+      <canvas id="space" width="720" height="520"></canvas>
+      <div class="dimswitch" id="dimswitch">
+        <button data-dim="3" class="on">3D</button>
+        <button data-dim="2">2D</button>
+      </div>
+      <div class="canvas-hint" id="canvasHint">drag to rotate · scroll to zoom</div>
+    </div>
+
+    <div class="panel" id="panel"><!-- step content injected here --></div>
+  </section>
+
+  
+  <section class="bookbridge">
+    <p class="eyebrow">From the books</p>
+    <h2 class="serif">This is one chapter, made visible.</h2>
+    <p>Meaning as geometry runs all through my writing. <em>The Architecture of Resolution</em> is the free short book about one pattern seen from many sides, and <em>The Kid and the Machine</em> is the night a mind first asked a machine how it works.</p>
+    <div class="bb-links"><a class="btn btn--gold" href="https://books.v-sag.com/read.html?id=the-architecture-of-resolution">Read it free →</a><a class="btn" href="https://books.v-sag.com/book.html?id=the-kid-and-the-machine">The Kid and the Machine</a></div>
+  </section>
+
+  <footer class="foot">
+    <div class="pipeline-mini">
+      <span>text</span><b>→</b><span>tokens</span><b>→</b><span>embeddings</span><b>→</b>
+      <span>position in space</span><b>→</b><span>attention</span><b>→</b><span>next token</span><b>→</b><span>answer</span>
+    </div>
+    <p>A teaching toy by V·SAG. The geometry and probabilities are an honest, simplified imitation of a transformer,
+      not a live model. Real models use hundreds to thousands of dimensions and billions of parameters.</p>
+  </footer>
+
+</main>
+
+<script src="/ai.js?v=2"></script>
+</body>
+</html>
